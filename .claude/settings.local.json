@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r /c/laragon/www/temp-install/* /c/laragon/www/barberia/ && cp /c/laragon/www/temp-install/.* /c/laragon/www/barberia/ 2>/dev/null; rm -rf /c/laragon/www/temp-install && ls /c/laragon/www/barberia/)",
+      "Bash(mv temp-install/* . && mv temp-install/.* . 2>/dev/null; rm -rf temp-install && ls -la)",
+      "Bash(composer require:*)",
+      "Bash(php artisan:*)",
+      "Bash(mysql -u root -e \"CREATE DATABASE IF NOT EXISTS barberia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\" 2>&1)",
+      "Bash(/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe -u root -e \"CREATE DATABASE IF NOT EXISTS barberia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\" 2>&1 || /c/laragon/bin/mysql/*/bin/mysql.exe -u root -e \"CREATE DATABASE IF NOT EXISTS barberia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\" 2>&1)",
+      "Bash(/c/laragon/bin/mysql/mysql-8.4.3-winx64/bin/mysql.exe -u root -e \"CREATE DATABASE IF NOT EXISTS barberia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\" 2>&1)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(for file:*)",
+      "Bash(php -r \"\n\\\\$dir = 'app/Livewire/Admin/';\nforeach \\(glob\\(\\\\$dir . '*.php'\\) as \\\\$file\\) {\n    \\\\$content = file_get_contents\\(\\\\$file\\);\n    if \\(strpos\\(\\\\$content, 'use Livewire\\\\Attributes\\\\Layout;'\\) === false\\) {\n        \\\\$content = str_replace\\(\n            'use Livewire\\\\Component;',\n            \\\\\"use Livewire\\\\Attributes\\\\Layout;\\\\nuse Livewire\\\\Attributes\\\\Title;\\\\nuse Livewire\\\\Component;\\\\\",\n            \\\\$content\n        \\);\n        file_put_contents\\(\\\\$file, \\\\$content\\);\n        echo basename\\(\\\\$file\\) . ' updated\\\\n';\n    } else {\n        echo basename\\(\\\\$file\\) . ' already has imports\\\\n';\n    }\n}\n\" 2>&1)",
+      "Bash(ls -la \"C:\\\\laragon\\\\www\\\\barberia/config/\" | grep -E \"\\\\.php$\")",
+      "Bash(ls -la \"C:\\\\laragon\\\\www\\\\barberia\" | grep -E \"\\\\.\\(js|json|config\\)$\")",
+      "Bash(wc -l \"C:\\\\laragon\\\\www\\\\barberia/app/Http/Controllers\"/*/*.php 2>/dev/null | tail -1)",
+      "Bash(find \"C:\\\\laragon\\\\www\\\\barberia/app/Http/Controllers\" -type f -name \"*.php\" | xargs -I {} basename {})",
+      "Bash(cd C:/laragon/www/barberia && rm app/Http/Controllers/Admin/DashboardController.php app/Http/Controllers/Admin/AppointmentController.php app/Http/Controllers/Admin/ServiceController.php app/Http/Controllers/Admin/ProductController.php app/Http/Controllers/Admin/GalleryController.php app/Http/Controllers/Admin/PromotionController.php app/Http/Controllers/Admin/CampaignController.php app/Http/Controllers/Admin/ScheduleController.php app/Http/Controllers/Admin/RaffleController.php app/Http/Controllers/Admin/ClientController.php)",
+      "Bash(cd C:/laragon/www/barberia && rm -rf resources/views/admin/appointments resources/views/admin/campaigns resources/views/admin/clients resources/views/admin/gallery resources/views/admin/products resources/views/admin/promotions resources/views/admin/raffles resources/views/admin/schedule resources/views/admin/services resources/views/admin/dashboard.blade.php)",
+      "Bash(cd C:/laragon/www/barberia && npx vite build 2>&1 | tail -15)",
+      "Bash(cd C:/laragon/www/barberia && curl -s -c cookies.txt -b cookies.txt http://127.0.0.1:8000/admin/login 2>&1 | grep -oP 'name=\"_token\" value=\"\\\\K[^\"]+' | head -1)",
+      "Bash(cd C:/laragon/www/barberia && php artisan tinker --execute=\"\n\\\\$user = \\\\App\\\\Models\\\\User::where\\('is_admin', true\\)->first\\(\\);\nif \\(\\\\$user\\) {\n    echo 'Admin: ' . \\\\$user->email . PHP_EOL;\n} else {\n    \\\\$user = \\\\App\\\\Models\\\\User::first\\(\\);\n    echo 'First user \\(no admin flag\\): ' . \\\\$user->email . ' - columns: ' . implode\\(', ', array_keys\\(\\\\$user->getAttributes\\(\\)\\)\\) . PHP_EOL;\n}\n\" 2>&1)",
+      "Bash(cd C:/laragon/www/barberia && curl -s -b cookies.txt http://127.0.0.1:8000/admin/services -o services.html -w \"%{http_code}\" 2>&1 && echo \"\" && wc -l services.html && grep -c \"svc-\" services.html 2>&1)",
+      "Bash(cd C:/laragon/www/barberia && curl -s -b cookies.txt http://127.0.0.1:8000/admin/products | grep -c \"prod-\" && curl -s -b cookies.txt http://127.0.0.1:8000/admin | grep -c \"widget\\\\|stat\\\\|Total\\\\|Hoy\")",
+      "Bash(cd C:/laragon/www/barberia && curl -s -b cookies.txt http://127.0.0.1:8000/admin/products | grep \"productos\\\\|product\" | head -5)",
+      "Bash(cd C:/laragon/www/barberia && curl -s -b cookies.txt http://127.0.0.1:8000/admin | grep -oP '\\(Citas|Servicios|Productos|Clientes|wire:id\\)' | head -10)",
+      "Bash(cd C:/laragon/www/barberia && npx vite build 2>&1)",
+      "Bash(cd C:/laragon/www/barberia && php -r \"\nrequire 'vendor/autoload.php';\n\\\\$app = require 'bootstrap/app.php';\n\\\\$app->make\\('Illuminate\\\\Contracts\\\\Console\\\\Kernel'\\)->bootstrap\\(\\);\nforeach\\(App\\\\Models\\\\User::all\\(\\) as \\\\$u\\) echo \\\\$u->role.' | '.\\\\$u->email.' | '.\\\\$u->name.PHP_EOL;\n\" 2>&1)",
+      "Bash(cd C:/laragon/www/barberia && php -r \"require 'vendor/autoload.php'; \\\\$app = require 'bootstrap/app.php'; \\\\$app->make\\('Illuminate\\\\Contracts\\\\Console\\\\Kernel'\\)->bootstrap\\(\\); foreach\\(App\\\\Models\\\\User::all\\(\\) as \\\\$u\\) echo \\\\$u->role.' | '.\\\\$u->email.PHP_EOL;\" 2>&1)",
+      "Bash(cd C:/laragon/www/barberia && php list_users.php 2>&1 && rm list_users.php)",
+      "Bash(which flutter:*)",
+      "Bash(flutter --version 2>&1 | head -3)",
+      "Bash(flutter --version 2>&1 | tail -10)",
+      "Bash(cd C:/laragon/www && flutter create --org com.barberia --project-name barberia_app barberia_app 2>&1 | tail -5)",
+      "Bash(cd C:/laragon/www/barberia/movil && npx create-expo-app@latest . --template blank 2>&1 | tail -20)",
+      "Bash(cd C:/laragon/www/barberia/movil && npx expo install expo-router expo-linking expo-constants expo-status-bar react-native-safe-area-context react-native-screens expo-image-picker expo-secure-store @expo/vector-icons react-native-reanimated 2>&1 | tail -10)",
+      "Bash(cd C:/laragon/www/barberia/movil && mkdir -p app/tabs app/auth app/appointments app/gallery app/services src/api src/components src/context src/hooks src/theme src/utils)"
+    ]
+  }
+}
