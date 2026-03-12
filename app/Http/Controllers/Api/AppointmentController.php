@@ -45,18 +45,22 @@ class AppointmentController extends Controller
             return response()->json(['message' => 'No hay horario disponible para este día.'], 422);
         }
 
-        $time = $validated['appointment_time'];
-        if ($time < $schedule->start_time || $time >= $schedule->end_time) {
+        $time = Carbon::parse($validated['appointment_time']);
+        $scheduleStart = Carbon::parse($schedule->start_time);
+        $scheduleEnd = Carbon::parse($schedule->end_time);
+
+        if ($time->lt($scheduleStart) || $time->gte($scheduleEnd)) {
             return response()->json(['message' => 'Horario fuera del rango disponible.'], 422);
         }
 
         // Check blocked slots
+        $timeFormatted = $time->format('H:i:s');
         $blocked = BlockedSlot::where('date', $validated['appointment_date'])
-            ->where(function ($q) use ($time) {
+            ->where(function ($q) use ($timeFormatted) {
                 $q->where('all_day', true)
-                  ->orWhere(function ($q2) use ($time) {
-                      $q2->where('start_time', '<=', $time)
-                         ->where('end_time', '>', $time);
+                  ->orWhere(function ($q2) use ($timeFormatted) {
+                      $q2->where('start_time', '<=', $timeFormatted)
+                         ->where('end_time', '>', $timeFormatted);
                   });
             })->exists();
 
@@ -66,7 +70,7 @@ class AppointmentController extends Controller
 
         // Check double booking
         $exists = Appointment::where('appointment_date', $validated['appointment_date'])
-            ->where('appointment_time', $time)
+            ->where('appointment_time', $timeFormatted)
             ->whereNotIn('status', ['cancelada'])
             ->exists();
 
@@ -75,6 +79,7 @@ class AppointmentController extends Controller
         }
 
         $appointment = $request->user()->appointments()->create($validated);
+        $appointment->refresh();
         $appointment->load('service');
 
         return new AppointmentResource($appointment);

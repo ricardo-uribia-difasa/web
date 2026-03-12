@@ -35,7 +35,25 @@
       "Bash(cd C:/laragon/www && flutter create --org com.barberia --project-name barberia_app barberia_app 2>&1 | tail -5)",
       "Bash(cd C:/laragon/www/barberia/movil && npx create-expo-app@latest . --template blank 2>&1 | tail -20)",
       "Bash(cd C:/laragon/www/barberia/movil && npx expo install expo-router expo-linking expo-constants expo-status-bar react-native-safe-area-context react-native-screens expo-image-picker expo-secure-store @expo/vector-icons react-native-reanimated 2>&1 | tail -10)",
-      "Bash(cd C:/laragon/www/barberia/movil && mkdir -p app/tabs app/auth app/appointments app/gallery app/services src/api src/components src/context src/hooks src/theme src/utils)"
+      "Bash(cd C:/laragon/www/barberia/movil && mkdir -p app/tabs app/auth app/appointments app/gallery app/services src/api src/components src/context src/hooks src/theme src/utils)",
+      "WebFetch(domain:192.168.0.194)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/admin/login 2>&1)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s http://127.0.0.1:8000/api/services | head -200)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s http://127.0.0.1:8000/api/products | head -200)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s -X POST http://127.0.0.1:8000/api/login -H \"Content-Type: application/json\" -d '{\"email\":\"admin@barberia.com\",\"password\":\"password\"}' 2>&1)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/admin/login && echo \" admin/login\" && curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/admin && echo \" admin \\(redirect expected\\)\")",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s http://127.0.0.1:8000/admin 2>&1 | grep -i \"exception\\\\|error\\\\|message\" | head -5)",
+      "Bash(cd C:/laragon/www/barberia/web && curl -s -o /dev/null -w \"%{http_code} redirect:%{redirect_url}\" http://127.0.0.1:8000/admin 2>&1)",
+      "Bash(cd C:/laragon/www/barberia/web && echo \"=== Test Register ===\" && curl -s -X POST http://127.0.0.1:8000/api/register -H \"Content-Type: application/json\" -d '{\"name\":\"Test User\",\"email\":\"test_demo@test.com\",\"password\":\"password123\",\"password_confirmation\":\"password123\",\"phone\":\"555-9999\"}' && echo \"\" && echo \"=== Test Login ===\" && curl -s -X POST http://127.0.0.1:8000/api/login -H \"Content-Type: application/json\" -d '{\"email\":\"test_demo@test.com\",\"password\":\"password123\"}')",
+      "Bash(cd C:/laragon/www/barberia/web && TOKEN=\"5|5LYkKkzFKnqeqEghc5Vt1IbrWJn3X3NfIXOoRNyCedd1f457\" && echo \"=== Create Appointment ===\" && curl -s -X POST http://127.0.0.1:8000/api/appointments -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"service_id\":1,\"appointment_date\":\"2026-03-14\",\"appointment_time\":\"10:00\",\"notes\":\"Corte normal\"}' && echo \"\" && echo \"=== My Appointments ===\" && curl -s http://127.0.0.1:8000/api/appointments -H \"Authorization: Bearer $TOKEN\" | python -m json.tool 2>/dev/null | head -30)",
+      "Bash(cd C:/laragon/www/barberia/web && TOKEN=\"5|5LYkKkzFKnqeqEghc5Vt1IbrWJn3X3NfIXOoRNyCedd1f457\" && echo \"=== Create Appointment ===\" && curl -s -X POST http://127.0.0.1:8000/api/appointments -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -H \"Accept: application/json\" -d '{\"service_id\":1,\"appointment_date\":\"2026-03-14\",\"appointment_time\":\"10:00\",\"notes\":\"Corte normal\"}' && echo \"\" && echo \"=== List Appointments ===\" && curl -s http://127.0.0.1:8000/api/appointments -H \"Authorization: Bearer $TOKEN\" -H \"Accept: application/json\")",
+      "Bash(TOKEN=\"5|5LYkKkzFKnqeqEghc5Vt1IbrWJn3X3NfIXOoRNyCedd1f457\")",
+      "Bash(H='-H \"\"\"\"Accept: application/json\"\"\"\" -H \"\"\"\"Authorization: Bearer '$TOKEN'\"\"\"\"' __NEW_LINE_cbc3638f83b948e3__ echo \"=== Cancel Appointment ===\" curl -s -X PATCH http://127.0.0.1:8000/api/appointments/2/cancel -H \"Accept: application/json\" -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(python -m json.tool 2)",
+      "Bash(/dev/null __NEW_LINE_cbc3638f83b948e3__ echo '=== Available Slots ===' curl -s http://127.0.0.1:8000/api/appointments/available-slots?date=2026-03-14 -H 'Accept: application/json' -H 'Authorization: Bearer $TOKEN')",
+      "Bash(python -m json.tool)",
+      "Bash(cd C:/laragon/www/barberia/web && php artisan tinker --execute=\"echo \\\\App\\\\Models\\\\Appointment::find\\(2\\)?->status ?? 'not found';\" 2>&1 | tail -1)",
+      "Bash(cd C:/laragon/www/barberia/web && php artisan tinker --execute=\"\n\\\\App\\\\Models\\\\Appointment::where\\('user_id', 7\\)->delete\\(\\);\n\\\\App\\\\Models\\\\User::find\\(7\\)?->tokens\\(\\)->delete\\(\\);\n\\\\App\\\\Models\\\\User::find\\(7\\)?->delete\\(\\);\necho 'Cleaned up test data';\n\" 2>&1 | tail -1)"
     ]
   }
 }
